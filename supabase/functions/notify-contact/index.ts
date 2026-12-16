@@ -38,6 +38,7 @@ Deno.serve(async (request) => {
   );
   if (!verified) return new Response(null, { status: 401 });
 
+  let stage = 'claim';
   try {
     const claim = await fetch(supabaseUrl + '/rest/v1/rpc/claim_portfolio_contact_notification', {
       method: 'POST',
@@ -49,7 +50,7 @@ Deno.serve(async (request) => {
       body: JSON.stringify({ message_id: id }),
       signal: AbortSignal.timeout(5000),
     });
-    if (!claim.ok) return new Response(null, { status: 502 });
+    if (!claim.ok) return Response.json({ stage, status: claim.status }, { status: 502 });
 
     const receivedAt: string | null = await claim.json();
     if (!receivedAt) return Response.json({ sent: false });
@@ -64,15 +65,21 @@ Deno.serve(async (request) => {
       click: 'https://supabase.com/dashboard/project/cyrdttmsnincmkiezkmf/editor',
       ...(publishToken ? { email: 'yes' } : {}),
     };
+    stage = 'publish';
     const result = await fetch('https://ntfy.sh', {
       method: 'POST',
       headers,
       body: JSON.stringify(notification),
       signal: AbortSignal.timeout(5000),
     });
-    if (!result.ok) return new Response(null, { status: 502 });
+    if (!result.ok) {
+      const body = await result.json().catch(() => null);
+      const code = Number.isSafeInteger(body?.code) ? body.code : undefined;
+      return Response.json({ stage, status: result.status, code }, { status: 502 });
+    }
     return Response.json({ sent: true });
-  } catch {
-    return new Response(null, { status: 502 });
+  } catch (error) {
+    const timeout = error instanceof Error && error.name === 'TimeoutError';
+    return Response.json({ stage, timeout }, { status: 502 });
   }
 });
