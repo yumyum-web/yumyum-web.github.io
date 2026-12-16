@@ -1,0 +1,5 @@
+project_id = "yumeth-portfolio"
+
+[functions.notify-contact]
+# Postgres signs each request with the dedicated webhook secret.
+verify_jwt = false
