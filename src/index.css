@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #040a05;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgb(0 0 0 / 0.18) 3px,
+    transparent 4px
+  );
+}
+
+.crt-flicker {
+  background: rgb(16 185 129 / 0.02);
+  animation: flicker 4s infinite steps(1);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  91% { opacity: 1; }
+  92% { opacity: 0.4; }
+  93% { opacity: 1; }
+  96% { opacity: 0.7; }
+  97% { opacity: 1; }
+}
+
+/* CRT power-on: quick vertical collapse into view */
+.crt-on {
+  animation: crt-on 0.45s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes crt-on {
+  0% {
+    transform: scaleY(0.005) scaleX(0.6);
+    opacity: 0;
+    filter: brightness(6) blur(2px);
+  }
+  55% {
+    transform: scaleY(1.02) scaleX(1);
+    opacity: 1;
+    filter: brightness(1.6) blur(0);
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.boot-line {
+  animation: boot-in 0.18s ease-out both;
+}
+
+@keyframes boot-in {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.45s ease-out forwards;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.type-in {
+  animation: type-in 0.25s ease-out both;
+}
+
+@keyframes type-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out, border-color 0.3s;
+}
+
+.panel-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+::selection {
+  background-color: rgb(16 185 129 / 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040a05;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #14532d;
+  border: 2px solid #040a05;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #16a34a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-on, .boot-line, .fade-up, .type-in, .crt-flicker {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .panel {
+    opacity: 1;
+    transform: none;
+    transition: border-color 0.3s;
+  }
+}
