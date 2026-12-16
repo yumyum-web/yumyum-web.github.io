@@ -5,8 +5,8 @@ import profilePhoto from '@/assets/profile-photo.jpg';
 const details = [
   { label: 'University', value: 'University of Moratuwa' },
   { label: 'Location', value: 'Sri Lanka' },
-  { label: 'Focus', value: 'Commercial software and backend systems', mobile: true },
-  { label: 'Research', value: 'Automatic microservice decomposition' },
+  { label: 'Focus', value: 'Full-stack development and distributed systems', mobile: true },
+  { label: 'Stack', value: 'Java, Python, TypeScript, React' },
 ];
 
 export default function Hero() {
@@ -48,7 +48,7 @@ export default function Hero() {
                 <h1 className="text-[clamp(1.25rem,6vw,2rem)] font-semibold leading-tight tracking-tight text-green-100">
                   Yumeth Sumathipala
                 </h1>
-                <p className="mt-1.5 text-sm text-green-300">Software Engineering</p>
+                <p className="mt-1.5 text-sm text-green-300">Software Engineer</p>
                 <dl className="mt-3 text-[13px] leading-relaxed text-green-200/80 sm:mt-4 sm:space-y-1 sm:border-t sm:border-green-900/80 sm:pt-3">
                   {details.map(({ label, value, mobile }) => (
                     <div key={label} className={`${mobile ? 'block' : 'hidden'} sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-2`}>
