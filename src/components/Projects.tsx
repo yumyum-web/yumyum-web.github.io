@@ -31,8 +31,14 @@ export default function Projects() {
   }, []);
 
   useEffect(() => {
-    const rows = listRef.current?.querySelectorAll('[data-row]');
-    rows?.item(selected)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const list = listRef.current;
+    const row = list?.querySelectorAll<HTMLElement>('[data-row]').item(selected);
+    if (!list || !row) return;
+
+    const top = row.offsetTop;
+    const bottom = top + row.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }, [selected]);
 
   const active = projects[selected];
@@ -45,7 +51,7 @@ export default function Projects() {
         inView ? 'opacity-100' : 'opacity-0'
       }`}>
         <Panel title="~/projects" right={`${projects.length} items`} bodyClassName="p-2">
-          <div ref={listRef} className="max-h-[420px] overflow-y-auto">
+          <div ref={listRef} className="relative max-h-[420px] overflow-y-auto">
             {projects.map((p, i) => (
               <button
                 key={p.id}
