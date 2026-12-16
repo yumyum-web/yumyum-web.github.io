@@ -12,7 +12,7 @@ export default function SectionHeader({ index, title, note }: Props) {
   return (
     <div className="mb-6">
       <p className="text-sm text-green-700">
-        <span className="text-green-500">\u250C\u2500[panel {index}/4]</span>{' '}
+        <span className="text-green-500">┌─[panel {index}/4]</span>{' '}
         <DecodeText text={label + dashes} />
       </p>
       {note && <p className="mt-2 text-xs text-green-800">{note}</p>}
