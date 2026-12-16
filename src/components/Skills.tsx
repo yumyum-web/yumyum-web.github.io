@@ -16,7 +16,12 @@ export default function Skills() {
         {groups.map(({ title, items }) => (
           <Panel key={title} title={title}>
             <ul className="space-y-3 text-[13px] text-green-200/90">
-              {items.map((item) => <li key={item}>{item}</li>)}
+              {items.map((item, index) => (
+                <li key={item} className="skill-item flex items-center gap-2" style={{ animationDelay: `${index * 65}ms` }}>
+                  <span aria-hidden="true" className="text-green-500">›</span>
+                  {item}
+                </li>
+              ))}
             </ul>
           </Panel>
         ))}

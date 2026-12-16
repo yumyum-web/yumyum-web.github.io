@@ -18,8 +18,8 @@ export default function TopBar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-green-900/80 bg-black/90 backdrop-blur">
       <div className="mx-auto flex h-9 max-w-6xl items-center justify-between px-4 text-xs">
-        <span className="text-green-400">
-          <span className="text-green-700">[0]</span> yumyum-web@portfolio
+        <span className="whitespace-nowrap text-green-400">
+          Yumeth Sumathipala
         </span>
 
         <nav className="hidden items-center gap-1 sm:flex">

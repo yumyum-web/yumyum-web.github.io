@@ -15,7 +15,7 @@ export default function Panel({ title, right, className = '', bodyClassName = ''
   return (
     <div
       ref={ref}
-      className={`panel ${inView ? 'panel-in' : ''} relative border border-green-900/80 bg-black/50 shadow-[0_0_24px_rgba(0,0,0,0.6)] ${className}`}
+      className={`panel ${inView ? 'panel-in' : ''} relative min-w-0 border border-green-900/80 bg-black/50 shadow-[0_0_24px_rgba(0,0,0,0.6)] ${className}`}
     >
       <span className="absolute -top-2.5 left-3 bg-[#040a05] px-2 text-[11px] uppercase tracking-widest text-green-500">
         {title}

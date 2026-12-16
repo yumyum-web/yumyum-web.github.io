@@ -11,7 +11,7 @@ export default function StatusBar() {
           <span className="text-green-400">[g]</span> top
         </span>
 
-        <span className="text-green-600">guest@yumyum-web:~</span>
+        <span className="text-green-600">guest@portfolio:~</span>
       </div>
     </footer>
   );

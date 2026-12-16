@@ -60,15 +60,6 @@ body {
   }
 }
 
-.boot-line {
-  animation: boot-in 0.18s ease-out both;
-}
-
-@keyframes boot-in {
-  from { opacity: 0; transform: translateX(-4px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
 .fade-up {
   opacity: 0;
   animation: fade-up 0.45s ease-out forwards;
@@ -97,6 +88,12 @@ body {
 .panel-in {
   opacity: 1;
   transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in .skill-item {
+    animation: fade-up 0.32s ease-out both;
+  }
 }
 
 .cursor-blink {
@@ -131,7 +128,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crt-on, .boot-line, .fade-up, .type-in, .crt-flicker {
+  .crt-on, .fade-up, .type-in, .crt-flicker, .cursor-blink {
     animation: none;
     opacity: 1;
     transform: none;

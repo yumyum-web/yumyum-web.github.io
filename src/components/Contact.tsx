@@ -47,38 +47,33 @@ export default function Contact() {
 
       <div className={supabase ? "grid gap-5 md:grid-cols-[2fr_3fr]" : "max-w-xl"}>
         <Panel title="direct-channels">
-          <div className="space-y-3 text-sm">
-            <a
-              href="mailto:yumeth.22@cse.mrt.ac.lk"
-              className="block border border-green-900/80 px-4 py-3 text-green-300 transition-colors hover:border-green-400 hover:bg-green-400/10 hover:text-green-200"
-            >
-              <span className="text-green-700">email →</span> yumeth.22@cse.mrt.ac.lk
-            </a>
-            <a
-              href="https://github.com/yumyum-web"
-              target="_blank"
-              rel="noreferrer"
-              className="block border border-green-900/80 px-4 py-3 text-green-300 transition-colors hover:border-green-400 hover:bg-green-400/10 hover:text-green-200"
-            >
-              <span className="text-green-700">github →</span> yumyum-web
-            </a>
-            <p className="pt-1 text-xs leading-relaxed text-green-900">
-              // interested in internships, collaborations,
-              <br />
-              // or engineering roles.
-            </p>
+          <div className="space-y-3 text-[13px]">
+            {[
+              { label: 'yumethsumathipala@gmail.com', href: 'mailto:yumethsumathipala@gmail.com' },
+              { label: 'yumeth.22@cse.mrt.ac.lk', href: 'mailto:yumeth.22@cse.mrt.ac.lk' },
+              { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yumeth-sumathipala', external: true },
+              { label: 'GitHub', href: 'https://github.com/yumyum-web', external: true },
+            ].map(({ label, href, external }) => (
+              <a
+                key={href}
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel="noreferrer"
+                className="flex items-center justify-between gap-1 border border-green-900/80 px-2.5 py-3 text-green-300 transition-colors hover:border-green-400 hover:bg-green-400/10 hover:text-green-200"
+              >
+                <span className="min-w-0 [overflow-wrap:anywhere]">{label}</span>
+                {external && <span aria-hidden="true" className="shrink-0 text-green-600">↗</span>}
+              </a>
+            ))}
           </div>
         </Panel>
 
         {supabase && (status === 'sent' ? (
           <Panel title="send.log">
             <div className="flex h-full flex-col items-center justify-center gap-3 py-10 text-center">
-              <pre className="text-[13px] leading-relaxed text-green-400">
-{String.raw`  ┌─────────────────────────────┐
-  │  250 message accepted       │
-  │  saved successfully ✔       │
-  └─────────────────────────────┘`}
-              </pre>
+              <p role="status" className="border-y border-green-900/80 px-3 py-2 text-sm text-green-400">
+                ✓ message accepted
+              </p>
               <p className="text-sm text-green-200/80">
                 Thanks for reaching out — I'll reply to your email soon.
               </p>
@@ -141,7 +136,7 @@ export default function Contact() {
                 disabled={status === 'sending'}
                 className="border border-green-400 bg-green-500/15 px-6 py-2.5 text-sm text-green-200 transition-all hover:bg-green-400/25 hover:shadow-[0_0_20px_rgba(16,185,129,0.25)] disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {status === 'sending' ? '▌ sending…' : '$ send_message [enter]'}
+                {status === 'sending' ? '▌ sending…' : '$ send_message'}
               </button>
             </form>
           </Panel>

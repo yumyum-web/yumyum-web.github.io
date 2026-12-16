@@ -11,7 +11,7 @@ const facts = [
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-14 px-4 py-16 font-mono">
-      <SectionHeader index="01" title="about" note="// panel 1: readable info about the author" />
+      <SectionHeader index="01" title="about" />
       <div className="grid gap-5 md:grid-cols-[3fr_2fr]">
         <Panel title="bio.txt" right="read-only">
           <div className="space-y-4 text-sm leading-relaxed text-green-200/80">
@@ -29,8 +29,8 @@ export default function About() {
 
         <div className="space-y-5">
           <Panel title="identity.json">
-            <pre className="whitespace-pre text-[13px] leading-relaxed text-green-800">
-              {'{\n  "handle":  "yumyum-web",\n  "role":    "cs_undergrad",\n  "focus":   "full-stack + ml",\n  "status":  "open_to_work"\n}'}
+            <pre className="whitespace-pre-wrap break-words text-[13px] leading-relaxed text-green-800">
+              {'{\n  "name": "Yumeth Sumathipala",\n  "role":    "cs_undergrad",\n  "focus":   "full-stack + ml",\n  "status":  "open_to_work"\n}'}
             </pre>
           </Panel>
 
