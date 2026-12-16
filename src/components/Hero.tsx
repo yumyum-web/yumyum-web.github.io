@@ -1,22 +1,16 @@
 import { useTypewriter } from '@/hooks/useTypewriter';
 import AsciiDonut from '@/components/AsciiDonut';
+import profilePhoto from '@/assets/profile-photo.jpg';
 
-const commandLines = ['cat ~/focus.txt', 'ls ~/interests'];
-const responses: Record<string, string> = {
-  'cat ~/focus.txt': 'Commercial software, backend systems, and applied research.',
-  'ls ~/interests': 'ml/  web/  systems/  open-source/  hackathons/',
-};
-
-function Prompt({ command }: { command: string }) {
-  return (
-    <span className="text-green-600">
-      <span className="text-green-700">guest@portfolio:~$ </span>{command}
-    </span>
-  );
-}
+const details = [
+  { label: 'University', value: 'University of Moratuwa' },
+  { label: 'Location', value: 'Sri Lanka' },
+  { label: 'Focus', value: 'Commercial software and backend systems', mobile: true },
+  { label: 'Research', value: 'Automatic microservice decomposition' },
+];
 
 export default function Hero() {
-  const { done, current, typing } = useTypewriter(commandLines, 35, 300);
+  const { current, typing } = useTypewriter('neofetch', 70);
 
   return (
     <section id="top" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-14">
@@ -33,27 +27,37 @@ export default function Hero() {
             <span className="hidden whitespace-nowrap text-green-700 sm:inline">// live session</span>
           </div>
 
-          <div className="px-5 py-8 font-mono sm:px-8 sm:py-9">
-            <p className="mb-2 hidden text-sm sm:block"><Prompt command="whoami" /></p>
-            <h1 className="text-[clamp(1.25rem,6vw,2rem)] font-semibold leading-tight tracking-tight text-green-100">
-              Yumeth Sumathipala
-            </h1>
-            <p className="mt-2 text-sm text-green-300">Software Engineering</p>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-green-200/80 sm:hidden">
-              Commercial software, backend systems, and applied research.
+          <div className="px-5 py-6 font-mono sm:px-8 sm:py-8">
+            <p className="text-xs text-green-400 sm:text-sm">
+              <span className="sr-only">guest@portfolio:~$ neofetch</span>
+              <span aria-hidden="true" className="text-green-700">guest@portfolio:~$ </span>
+              <span aria-hidden="true">{current}</span>
+              {typing && <span aria-hidden="true" className="cursor-blink ml-0.5 inline-block h-3 w-2 translate-y-0.5 bg-green-400" />}
             </p>
 
-            <div className="mt-6 hidden min-h-36 space-y-3 text-sm leading-relaxed sm:block">
-              {done.map((command) => (
-                <div key={command}>
-                  <p><Prompt command={command} /></p>
-                  <p className="text-green-200/80">{responses[command]}</p>
-                </div>
-              ))}
-              <p aria-hidden="true">
-                <Prompt command={current} />
-                {typing && <span className="cursor-blink ml-0.5 inline-block h-3.5 w-2 translate-y-0.5 bg-green-400" />}
-              </p>
+            <div className={`mt-5 grid items-center gap-4 text-center sm:grid-cols-[auto_1fr] sm:gap-6 sm:text-left md:gap-8 ${typing ? 'invisible' : 'fade-up'}`}>
+              <img
+                src={profilePhoto}
+                alt="Portrait of Yumeth Sumathipala"
+                width="1546"
+                height="2064"
+                className="mx-auto h-auto w-24 border border-green-900 p-1 sm:w-36 md:w-40"
+              />
+
+              <div className="min-w-0">
+                <h1 className="text-[clamp(1.25rem,6vw,2rem)] font-semibold leading-tight tracking-tight text-green-100">
+                  Yumeth Sumathipala
+                </h1>
+                <p className="mt-1.5 text-sm text-green-300">Software Engineering</p>
+                <dl className="mt-3 text-[13px] leading-relaxed text-green-200/80 sm:mt-4 sm:space-y-1 sm:border-t sm:border-green-900/80 sm:pt-3">
+                  {details.map(({ label, value, mobile }) => (
+                    <div key={label} className={`${mobile ? 'block' : 'hidden'} sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-2`}>
+                      <dt className="sr-only text-green-500 sm:not-sr-only">{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </div>
 

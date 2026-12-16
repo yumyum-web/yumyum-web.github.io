@@ -1,24 +1,15 @@
 import { useEffect, useState } from 'react';
 
-export function useTypewriter(lines: string[], typeMs = 45, pauseMs = 500) {
-  const [done, setDone] = useState<string[]>([]);
-  const [current, setCurrent] = useState('');
-  const [lineIndex, setLineIndex] = useState(0);
+export function useTypewriter(text: string, typeMs: number) {
+  const [length, setLength] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? text.length : 0,
+  );
 
   useEffect(() => {
-    if (lineIndex >= lines.length) return;
-    const line = lines[lineIndex];
-    if (current.length < line.length) {
-      const t = setTimeout(() => setCurrent(line.slice(0, current.length + 1)), typeMs);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(() => {
-      setDone((d) => [...d, line]);
-      setCurrent('');
-      setLineIndex((i) => i + 1);
-    }, pauseMs);
-    return () => clearTimeout(t);
-  }, [current, lineIndex, lines, typeMs, pauseMs]);
+    if (length >= text.length) return;
+    const timer = window.setTimeout(() => setLength((previous) => previous + 1), typeMs);
+    return () => window.clearTimeout(timer);
+  }, [length, text, typeMs]);
 
-  return { done, current, typing: lineIndex < lines.length };
+  return { current: text.slice(0, length), typing: length < text.length };
 }
