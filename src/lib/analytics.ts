@@ -1,6 +1,6 @@
-const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
+const containerId = import.meta.env.VITE_GTM_CONTAINER_ID?.trim();
 
-export const hasAnalytics = import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(measurementId ?? '');
+export const hasAnalytics = import.meta.env.PROD && /^GTM-[A-Z0-9]+$/.test(containerId ?? '');
 
 const preferenceKey = 'portfolio-analytics';
 let gtag: ((...args: unknown[]) => void) | undefined;
@@ -25,9 +25,7 @@ export function saveAnalyticsPreference(allowed: boolean) {
 }
 
 export function applyAnalyticsPreference(allowed: boolean) {
-  if (!hasAnalytics || !measurementId) return;
-
-  Reflect.set(window, `ga-disable-${measurementId}`, !allowed);
+  if (!hasAnalytics || !containerId) return;
 
   if (gtag) {
     gtag('consent', 'update', { analytics_storage: allowed ? 'granted' : 'denied' });
@@ -51,14 +49,10 @@ export function applyAnalyticsPreference(allowed: boolean) {
     ad_personalization: 'denied',
   });
   gtag('consent', 'update', { analytics_storage: 'granted' });
-  gtag('js', new Date());
-  gtag('config', measurementId, {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
+  dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${containerId}`;
   document.head.append(script);
 }
