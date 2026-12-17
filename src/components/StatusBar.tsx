@@ -1,3 +1,6 @@
+import AnalyticsSettings from '@/components/AnalyticsSettings';
+import { hasAnalytics } from '@/lib/analytics';
+
 export default function StatusBar() {
   return (
     <footer className="fixed inset-x-0 bottom-0 z-50 border-t border-green-900/80 bg-black/90 backdrop-blur">
@@ -11,7 +14,10 @@ export default function StatusBar() {
           <span className="text-green-400">[g]</span> top
         </span>
 
-        <span className="text-green-600">guest@portfolio:~</span>
+        <div className="flex items-center gap-3">
+          {hasAnalytics && <AnalyticsSettings />}
+          <span className="text-green-600">guest@portfolio:~</span>
+        </div>
       </div>
     </footer>
   );
